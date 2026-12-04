@@ -1,209 +1,729 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7eef0"><title>The Crown | کادویی برای برنده</title>
+<meta name="theme-color" content="#f7eef0">
+<title>The Crown | کادویی برای برنده</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
-:root{--paper:#fbf7f4;--ink:#382a30;--muted:#806d73;--rose:#b76e82;--dark:#814555;--gold:#b4935c;--line:#e8dcda;--white:#fffdfb}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(ellipse at 12% 10%,#f0dfe2,transparent 34%),radial-gradient(ellipse at 90% 85%,#efe4d4,transparent 32%),var(--paper)}
-body:before{content:"";position:fixed;inset:16px;border:1px solid #b4935c35;pointer-events:none;z-index:5}
-main{min-height:100vh;display:grid;place-items:center;padding:46px 24px}
-.panel{width:min(100%,650px);padding:clamp(28px,6vw,58px);background:#fffdfbe8;border:1px solid white;box-shadow:0 24px 80px #49303b12;border-radius:4px;text-align:center;position:relative;animation:fade .45s ease both}
-.panel:before,.panel:after{content:"✦";position:absolute;color:var(--gold);font-size:14px}.panel:before{top:18px;right:20px}.panel:after{bottom:18px;left:20px}
-.hidden{display:none!important}.kicker{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}.rule{width:58px;height:1px;background:var(--gold);margin:18px auto 22px}
-h1{font-size:clamp(28px,5vw,43px);line-height:1.55;font-weight:600;margin:0;color:var(--dark)}
-.subtitle{color:var(--muted);font-size:14px;line-height:2;margin:12px auto 0;max-width:420px}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
-.choice{min-height:118px;background:var(--white);border:1px solid var(--line);border-radius:3px;color:var(--dark);font:600 20px 'Vazirmatn',sans-serif;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
-.choice:before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--gold);transform:scaleX(0);transition:.25s}.choice:hover{transform:translateY(-4px);border-color:#c89eaa;box-shadow:0 12px 30px #55313c12}.choice:hover:before{transform:scaleX(1)}
-.choice small{display:block;font-size:10px;letter-spacing:2px;color:#a38b8c;margin-top:8px;font-weight:500}
-.card-frame{width:min(100%,330px);margin:30px auto 26px;padding:10px;border:1px solid #d8c3b9;background:white;border-radius:3px;box-shadow:0 18px 42px #49303b18}
-.photo{width:100%;height:390px;background:linear-gradient(145deg,#eee2df,#d9c2c1);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.photo img{display:block;width:100%;height:100%;object-fit:cover}.fallback{padding:24px;color:#735d60;line-height:2;font-size:13px}
-.card-meta{display:flex;justify-content:space-between;align-items:center;padding:13px 4px 3px;color:var(--dark)}.card-meta strong{font-size:18px;font-weight:600;letter-spacing:1px}.card-meta span{font-size:9px;letter-spacing:2px;color:var(--gold);direction:ltr}
-button.primary{border:1px solid var(--dark);background:var(--dark);color:white;padding:13px 30px;min-width:190px;border-radius:2px;font:500 13px 'Vazirmatn',sans-serif;cursor:pointer;transition:.2s}
-button.primary:hover{background:#633542;transform:translateY(-2px);box-shadow:0 9px 22px #81455525}
-.message-box{margin:30px 0;padding:26px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#69565c;font-size:15px;line-height:2.4}.ornament{color:var(--gold);font-size:20px;display:block;margin-bottom:8px}
-.crown-stage{height:220px;display:grid;place-items:center;overflow:hidden}.crown{font-size:104px;filter:drop-shadow(0 10px 12px #9a794044);animation:crownDrop 1.65s cubic-bezier(.2,.8,.2,1) both}
-@keyframes crownDrop{0%{transform:translateY(-300px) rotate(-16deg);opacity:0}68%{transform:translateY(12px) rotate(4deg);opacity:1}84%{transform:translateY(-7px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
-.sparkle{color:var(--gold);font-size:20px;letter-spacing:12px}.back{margin-top:16px;background:transparent;border:0;color:var(--muted);font:12px 'Vazirmatn',sans-serif;cursor:pointer}.footer{margin-top:32px;color:#a99596;font-size:10px;letter-spacing:2px}
-@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:480px){main{padding:30px 18px}.panel{padding:38px 23px}.photo{height:340px}.choices{gap:10px}.choice{min-height:100px;font-size:18px}}
 
-/* Responsive design for mobile and desktop */
+:root {
+    --paper:#fbf7f4;
+    --ink:#382a30;
+    --muted:#806d73;
+    --rose:#b76e82;
+    --dark:#814555;
+    --gold:#b4935c;
+    --line:#e8dcda;
+    --white:#fffdfb;
+}
 
-/* Responsive design */
+* {
+    box-sizing:border-box;
+}
 
-html {
-    width: 100%;
-    overflow-x: hidden;
+html, body {
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
 }
 
 body {
-    width: 100%;
-    overflow-x: hidden;
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    background:
+        radial-gradient(ellipse at 12% 10%,#f0dfe2,transparent 34%),
+        radial-gradient(ellipse at 90% 85%,#efe4d4,transparent 32%),
+        var(--paper);
+}
+
+body:before {
+    content:"";
+    position:fixed;
+    inset:16px;
+    border:1px solid #b4935c35;
+    pointer-events:none;
+    z-index:5;
 }
 
 main {
-    width: 100%;
-    padding: 46px 24px;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:46px 24px;
 }
 
 .panel {
-    width: min(100%, 650px);
-    margin: 0 auto;
-    padding: clamp(24px, 5vw, 58px);
+    width:min(100%,650px);
+    margin:auto;
+    padding:clamp(28px,6vw,58px);
+    background:#fffdfbe8;
+    border:1px solid white;
+    box-shadow:0 24px 80px #49303b12;
+    border-radius:4px;
+    text-align:center;
+    position:relative;
+    animation:fade .45s ease both;
+}
+
+.panel:before,
+.panel:after {
+    content:"✦";
+    position:absolute;
+    color:var(--gold);
+    font-size:14px;
+}
+
+.panel:before {
+    top:18px;
+    right:20px;
+}
+
+.panel:after {
+    bottom:18px;
+    left:20px;
+}
+
+.hidden {
+    display:none!important;
+}
+
+.kicker {
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--gold);
+    font-weight:700;
+}
+
+.rule {
+    width:58px;
+    height:1px;
+    background:var(--gold);
+    margin:18px auto 22px;
+}
+
+h1 {
+    font-size:clamp(28px,5vw,43px);
+    line-height:1.55;
+    font-weight:600;
+    margin:0;
+    color:var(--dark);
+}
+
+.subtitle {
+    color:var(--muted);
+    font-size:14px;
+    line-height:2;
+    margin:12px auto 0;
+    max-width:420px;
+}
+
+.choices {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:38px;
+}
+
+.choice {
+    min-height:118px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--dark);
+    font:600 20px 'Vazirmatn',sans-serif;
+    cursor:pointer;
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+}
+
+.choice:before {
+    content:"";
+    position:absolute;
+    inset:auto 0 0;
+    height:3px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transition:.25s;
+}
+
+.choice:hover {
+    transform:translateY(-4px);
+    border-color:#c89eaa;
+    box-shadow:0 12px 30px #55313c12;
+}
+
+.choice:hover:before {
+    transform:scaleX(1);
+}
+
+.choice small {
+    display:block;
+    font-size:10px;
+    letter-spacing:2px;
+    color:#a38b8c;
+    margin-top:8px;
+    font-weight:500;
+}
+
+.card-frame {
+    width:min(100%,330px);
+    margin:30px auto 26px;
+    padding:10px;
+    border:1px solid #d8c3b9;
+    background:white;
+    border-radius:3px;
+    box-shadow:0 18px 42px #49303b18;
+}
+
+.photo {
+    width:100%;
+    height:390px;
+    background:linear-gradient(145deg,#eee2df,#d9c2c1);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.photo img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.fallback {
+    padding:24px;
+    color:#735d60;
+    line-height:2;
+    font-size:13px;
+}
+
+.card-meta {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px 4px 3px;
+    color:var(--dark);
+}
+
+.card-meta strong {
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.card-meta span {
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--gold);
+    direction:ltr;
+}
+
+button.primary {
+    border:1px solid var(--dark);
+    background:var(--dark);
+    color:white;
+    padding:13px 30px;
+    min-width:190px;
+    border-radius:2px;
+    font:500 13px 'Vazirmatn',sans-serif;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button.primary:hover {
+    background:#633542;
+    transform:translateY(-2px);
+    box-shadow:0 9px 22px #81455525;
 }
 
 .message-box {
-    width: 100%;
-    overflow-wrap: anywhere;
+    margin:30px 0;
+    padding:26px 22px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    color:#69565c;
+    font-size:15px;
+    line-height:2.4;
+    width:100%;
+    overflow-wrap:anywhere;
 }
 
 .message-box p {
-    margin: 0 0 16px;
+    margin:0 0 16px;
 }
 
-img {
-    max-width: 100%;
+.message-box p:last-child {
+    margin-bottom:0;
 }
 
-button {
-    max-width: 100%;
-    min-height: 46px;
+.ornament {
+    color:var(--gold);
+    font-size:20px;
+    display:block;
+    margin-bottom:8px;
 }
 
-@media (max-width: 768px) {
+.crown-stage {
+    height:240px;
+    display:grid;
+    place-items:center;
+    overflow:visible;
+    margin:15px 0;
+}
+
+.crown-image {
+    width:min(230px,75%);
+    height:220px;
+    object-fit:contain;
+    filter:drop-shadow(0 12px 15px #9a794044);
+    animation:crownDrop 1.65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.sparkle {
+    color:var(--gold);
+    font-size:20px;
+    letter-spacing:12px;
+}
+
+.back {
+    margin-top:16px;
+    background:transparent;
+    border:0;
+    color:var(--muted);
+    font:12px 'Vazirmatn',sans-serif;
+    cursor:pointer;
+}
+
+.footer {
+    margin-top:32px;
+    color:#a99596;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.closing-message {
+    text-align:justify;
+    text-align-last:center;
+}
+
+.english-ending {
+    direction:ltr;
+    text-align:center;
+    color:var(--dark);
+    font-weight:700;
+    letter-spacing:2px;
+    margin-top:25px!important;
+    font-size:14px;
+}
+
+@keyframes crownDrop {
+    0% {
+        transform:translateY(-300px) rotate(-16deg);
+        opacity:0;
+    }
+    68% {
+        transform:translateY(12px) rotate(4deg);
+        opacity:1;
+    }
+    84% {
+        transform:translateY(-7px) rotate(-2deg);
+    }
+    100% {
+        transform:translateY(0) rotate(0);
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity:0;
+        transform:translateY(9px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px) {
     main {
-        padding: 30px 16px;
+        padding:30px 16px;
     }
 
     .panel {
-        padding: 30px 22px;
+        padding:30px 22px;
     }
 
     .photo {
-        height: 360px;
+        height:360px;
     }
 }
 
-@media (max-width: 480px) {
+@media(max-width:480px) {
     body:before {
-        inset: 8px;
+        inset:8px;
     }
 
     main {
-        padding: 20px 12px;
+        padding:20px 12px;
     }
 
     .panel {
-        width: 100%;
-        padding: 30px 18px;
+        width:100%;
+        padding:30px 18px;
     }
 
     h1 {
-        font-size: 25px;
+        font-size:25px;
     }
 
     .subtitle {
-        font-size: 13px;
+        font-size:13px;
     }
 
     .choices {
-        gap: 10px;
-        margin-top: 28px;
+        gap:10px;
+        margin-top:28px;
     }
 
     .choice {
-        min-height: 95px;
-        font-size: 17px;
+        min-height:95px;
+        font-size:17px;
     }
 
     .photo {
-        height: 340px;
+        height:340px;
     }
 
     .message-box {
-        font-size: 13px;
-        line-height: 2.2;
-        padding: 22px 12px;
+        font-size:13px;
+        line-height:2.2;
+        padding:22px 12px;
     }
 
     button.primary {
-        width: 100%;
-        padding: 13px 15px;
+        width:100%;
+        padding:13px 15px;
     }
 
     .card-frame {
-        width: min(100%, 330px);
+        width:min(100%,330px);
     }
 
     .crown-stage {
-        height: 180px;
+        height:200px;
     }
 
-    .crown {
-        font-size: 85px;
+    .crown-image {
+        height:190px;
+    }
+
+    .english-ending {
+        font-size:12px;
     }
 }
-</style></head>
-<body><main>
-<section class="panel" id="home"><div class="kicker">A Little Keepsake from BLINKs</div><div class="rule"></div><h1>روی اسم برنده کلیک کنید ᵔ ᵕ ᵔ</h1><p class="subtitle">یه سوپرایز کوچولو برای آقایون توسلی 🤭 .</p>
-<div class="choices"><button class="choice" onclick="selectWinner('ایمان','JISOO')">ایمان<small> ?ARE YOU READY </small></button><button class="choice" onclick="selectWinner('آیدین','LISA')">آیدین<small>?ARE YOU READY</small></button></div><div class="footer">🌻CREATED BY HOSNA </div></section>
-<section class="panel hidden" id="photocard"><div class="kicker">A COLLECTOR'S EDITION</div><div class="rule"></div><h1 id="cardHeading">فتوکارت ویژه</h1><p class="subtitle">این خانوم بسیار زیبا شخصا برای تو انتخاب شده! (نه واقعا، ولی تصور کن😅!)</p>
-<div class="card-frame"><div class="photo" id="photoArea"><img id="idolPhoto" src="jisoo.png" alt="Jisoo"></div><div class="card-meta"><strong id="idolName">JISOO</strong><span>LIMITED EDITION</span></div></div>
-<button class="primary" onclick="showPage('message')">ادامه</button><br><button class="back" onclick="showPage('home')">بازگشت</button></section>
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- PAGE 1: HOME -->
+<section class="panel" id="home">
+
+    <div class="kicker">A Little Keepsake from BLINKs</div>
+    <div class="rule"></div>
+
+    <h1>روی اسم برنده کلیک کنید ᵔ ᵕ ᵔ</h1>
+
+    <p class="subtitle">
+        یه سوپرایز کوچولو برای آقایون توسلی 🤭
+    </p>
+
+    <div class="choices">
+
+        <button class="choice" onclick="selectWinner('ایمان','JISOO')">
+            ایمان
+            <small>ARE YOU READY?</small>
+        </button>
+
+        <button class="choice" onclick="selectWinner('آیدین','LISA')">
+            آیدین
+            <small>ARE YOU READY?</small>
+        </button>
+
+    </div>
+
+    <div class="footer">🌻 CREATED BY HOSNA</div>
+
+</section>
+
+
+<!-- PAGE 2: PHOTOCARD -->
+<section class="panel hidden" id="photocard">
+
+    <div class="kicker">A COLLECTOR'S EDITION</div>
+    <div class="rule"></div>
+
+    <h1 id="cardHeading">فتوکارت ویژه</h1>
+
+    <p class="subtitle">
+        این خانوم بسیار زیبا شخصا برای تو انتخاب شده!
+        (نه واقعا، ولی تصور کن😅!)
+    </p>
+
+    <div class="card-frame">
+
+        <div class="photo" id="photoArea">
+            <img id="idolPhoto" src="jisoo.png" alt="Jisoo">
+        </div>
+
+        <div class="card-meta">
+            <strong id="idolName">JISOO</strong>
+            <span>LIMITED EDITION</span>
+        </div>
+
+    </div>
+
+    <button class="primary" onclick="showPage('message')">
+        ادامه
+    </button>
+
+    <br>
+
+    <button class="back" onclick="showPage('home')">
+        بازگشت
+    </button>
+
+</section>
+
+
+<!-- PAGE 3: MESSAGE -->
 <section class="panel hidden" id="message">
+
     <div class="kicker">A NOTE FOR YOU</div>
     <div class="rule"></div>
 
     <h1 id="messageHeading">برای برنده عزیز</h1>
 
     <div class="message-box">
+
         <span class="ornament">✧</span>
 
         <div id="messageText">
-            <p>حالا که این‌قدر خوشحال شدی و از جایزه‌ات خوشت اومد، می‌شه لطفا از این به بعد ری‌اکت‌های بیشتری از بلک‌پینک داشته باشیم؟ 🥹💗</p>
 
-            <p>ببینید بلینک‌ها چقدر به فکر شما بودن! این حجم از محبت رو کجا پیدا می‌کنید آخه؟! </p>
+            <p>
+                حالا که این‌قدر خوشحال شدی و از جایزه‌ات خوشت اومد،
+                می‌شه لطفا از این به بعد ری‌اکت‌های بیشتری از بلک‌پینک داشته باشیم؟ 🥹💗
+            </p>
 
-            <p>البته که حواستون به مولتی‌ها هم باشه و از بقیه گروه‌ها غافل نشید! ما با کسی تعارف نداریم، عشق برای همه‌ست. 🥰</p>
+            <p>
+                ببینید بلینک‌ها چقدر به فکر شما بودن!
+                این حجم از محبت رو کجا پیدا می‌کنید آخه؟!
+            </p>
 
-            <p>میدونم انتظار دیدن همچین عکس قشنگی رو نداشتی، بزن بریم صفحه آخر؛ هنوز یه سورپرایز کوچولو مونده! 👀</p>
+            <p>
+                البته که حواستون به مولتی‌ها هم باشه و از بقیه گروه‌ها غافل نشید!
+                ما با کسی تعارف نداریم، عشق برای همه‌ست. 🥰
+            </p>
 
-            <br>
-            <br>
+            <p>
+                می‌دونم انتظار دیدن همچین عکس قشنگی رو نداشتی،
+                بزن بریم صفحه آخر؛ هنوز یه سورپرایز کوچولو مونده! 👀
+            </p>
 
-            <p>پی‌نوشت: این پیام با اندکی دخالت، دست‌کاری و اعمال نفوذ از طرف حسنا، ادمین مولتی‌ها، به دست شما رسید. </p>
+            <p>
+                پی‌نوشت: این پیام با اندکی دخالت، دست‌کاری و اعمال نفوذ
+                از طرف حسنا، ادمین مولتی‌ها، به دست شما رسید.
+            </p>
 
         </div>
+
     </div>
 
-    <button class="primary" onclick="showPage('final')">دیدن جایزه</button>
+    <button class="primary" onclick="showPage('final')">
+        دیدن جایزه
+    </button>
+
     <br>
-    <button class="back" onclick="showPage('photocard')">بازگشت</button>
+
+    <button class="back" onclick="showPage('photocard')">
+        بازگشت
+    </button>
+
 </section>
-<section class="panel hidden" id="final"><div class="kicker">THE FINAL REVEAL</div><div class="rule"></div><h1>بالاخره لحظه ای که منتظرش بودی، فرا رسید</h1><p class="subtitle" id="finalText">تاج پیروزی این مسابقه برای توست.</p><div class="crown-stage"><div class="crown">👑</div></div><div class="sparkle">✧ ✦ ✧</div><h1 style="font-size:28px" id="winnerName"></h1><p class="subtitle">با تبریک و بهترین آرزوها.</p><button class="back" onclick="restart()">شروع دوباره</button></section>
+
+
+<!-- PAGE 4: FINAL REVEAL -->
+<section class="panel hidden" id="final">
+
+    <div class="kicker">THE FINAL REVEAL</div>
+    <div class="rule"></div>
+
+    <h1>بالاخره لحظه‌ای که منتظرش بودی، فرا رسید</h1>
+
+    <p class="subtitle" id="finalText">
+        تاج پیروزی این مسابقه برای توست.
+    </p>
+
+    <div class="crown-stage">
+        <img
+            src="crown.png"
+            alt="Golden Crown"
+            class="crown-image"
+        >
+    </div>
+
+    <div class="sparkle">✧ ✦ ✧</div>
+
+    <h1 style="font-size:28px" id="winnerName"></h1>
+
+    <p class="subtitle">
+        با تبریک و بهترین آرزوها.
+    </p>
+
+    <button class="primary" onclick="showPage('closing')">
+        یک پیام پایانی 💗
+    </button>
+
+    <br>
+
+    <button class="back" onclick="showPage('message')">
+        بازگشت
+    </button>
+
+</section>
+
+
+<!-- PAGE 5: CLOSING MESSAGE -->
+<section class="panel hidden" id="closing">
+
+    <div class="kicker">A MESSAGE FROM HOSNA</div>
+    <div class="rule"></div>
+
+    <h1 style="font-size:29px">
+        ایمان و آیدین عزیز،
+    </h1>
+
+    <div class="message-box closing-message">
+
+        <p>
+            امیدوارم از این رقابت کوچیک لذت برده باشید و
+            لحظات خوبی رو در کنار دنیای BLACKPINK تجربه کرده باشید.
+        </p>
+
+        <p>
+            فرقی نمی‌کنه طرفدار کدوم عضو باشید، OT1 باشید یا OT4
+            یا نتیجه‌ی این رقابت به نفع چه کسی تموم شده باشه؛
+            چیزی که اهمیت داره، لذتیه که از دنبال کردن BLACKPINK
+            و همراهی با دنیای اون‌ها می‌برید.
+        </p>
+
+        <p>
+            و در آخر، امیدوارم همیشه به داشتن عنوان BLINK افتخار کنید.
+        </p>
+
+        <p class="english-ending">
+            BLACKPINK IN YOUR AREA. ALWAYS.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        WITH LOVE, HOSNA 🌻
+    </div>
+
+    <button class="back" onclick="restart()">
+        شروع دوباره
+    </button>
+
+</section>
+
 </main>
+
+
 <script>
-const photoPaths={JISOO:'jisoo.png',LISA:'lisa.png'};
-function selectWinner(name,idol){
- document.getElementById('cardHeading').textContent='فتوکارت بسیار اختصاصی مخصوص آقای '+name;
- document.getElementById('idolName').textContent=idol;
- document.getElementById('messageHeading').textContent='یک پیام برای '+name;
- document.getElementById('finalText').textContent='این تاج برای برنده گلمون عه.';
- const area=document.getElementById('photoArea');
- area.innerHTML='';
- const img=document.createElement('img');img.alt=idol;img.src=photoPaths[idol];
- img.onerror=()=>{area.innerHTML='<div class="fallback">عکس پیدا نشد.<br>مسیر مورد انتظار:<br>'+photoPaths[idol]+'</div>';};
- area.appendChild(img);showPage('photocard');
+
+const photoPaths = {
+    JISOO:'jisoo.png',
+    LISA:'lisa.png'
+};
+
+function selectWinner(name,idol) {
+
+    document.getElementById('cardHeading').textContent =
+        'فتوکارت بسیار اختصاصی مخصوص آقای '+name;
+
+    document.getElementById('idolName').textContent = idol;
+
+    document.getElementById('messageHeading').textContent =
+        'یک پیام برای '+name;
+
+    document.getElementById('finalText').textContent =
+        'این تاج برای برنده گلمون عه.';
+
+    document.getElementById('winnerName').textContent = name;
+
+    const area = document.getElementById('photoArea');
+
+    area.innerHTML = '';
+
+    const img = document.createElement('img');
+
+    img.alt = idol;
+    img.src = photoPaths[idol];
+
+    img.onerror = function() {
+        area.innerHTML =
+            '<div class="fallback">عکس پیدا نشد.<br>مسیر مورد انتظار:<br>'
+            + photoPaths[idol] + '</div>';
+    };
+
+    area.appendChild(img);
+
+    showPage('photocard');
 }
-function showPage(id){
- document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
- const page=document.getElementById(id);if(page)page.classList.remove('hidden');
- if(id==='final'){const crown=document.querySelector('.crown');crown.style.animation='none';void crown.offsetWidth;crown.style.animation='';}
+
+
+function showPage(id) {
+
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.add('hidden');
+    });
+
+    const page = document.getElementById(id);
+
+    if(page) {
+        page.classList.remove('hidden');
+        window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    if(id === 'final') {
+
+        const crown = document.querySelector('.crown-image');
+
+        crown.style.animation = 'none';
+
+        void crown.offsetWidth;
+
+        crown.style.animation = '';
+    }
 }
-function restart(){showPage('home');}
-</script></body></html>
+
+
+function restart() {
+    showPage('home');
+}
+
+</script>
+
+</body>
+</html>
