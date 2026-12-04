@@ -126,7 +126,7 @@ img {
 <section class="panel" id="home"><div class="kicker">A Little Keepsake from BLINKs</div><div class="rule"></div><h1>روی اسم برنده کلیک کنید ᵔ ᵕ ᵔ</h1><p class="subtitle">یه سوپرایز کوچولو برای آقایون توسلی 🤭 .</p>
 <div class="choices"><button class="choice" onclick="selectWinner('ایمان','JISOO')">ایمان<small> ?ARE YOU READY </small></button><button class="choice" onclick="selectWinner('آیدین','LISA')">آیدین<small>?ARE YOU READY</small></button></div><div class="footer">🌻CREATED BY HOSNA </div></section>
 <section class="panel hidden" id="photocard"><div class="kicker">A COLLECTOR'S EDITION</div><div class="rule"></div><h1 id="cardHeading">فتوکارت ویژه</h1><p class="subtitle">این خانوم بسیار زیبا شخصا برای تو انتخاب شده! (نه واقعا، ولی تصور کن😅!)</p>
-<div class="card-frame"><div class="photo" id="photoArea"><img id="idolPhoto" src="images/jisoo.png" alt="Jisoo"></div><div class="card-meta"><strong id="idolName">JISOO</strong><span>LIMITED EDITION</span></div></div>
+<div class="card-frame"><div class="photo" id="photoArea"><img id="idolPhoto" src="jisoo.png" alt="Jisoo"></div><div class="card-meta"><strong id="idolName">JISOO</strong><span>LIMITED EDITION</span></div></div>
 <button class="primary" onclick="showPage('message')">ادامه</button><br><button class="back" onclick="showPage('home')">بازگشت</button></section>
 <section class="panel hidden" id="message">
     <div class="kicker">A NOTE FOR YOU</div>
@@ -161,7 +161,7 @@ img {
 <section class="panel hidden" id="final"><div class="kicker">THE FINAL REVEAL</div><div class="rule"></div><h1>بالاخره لحظه ای که منتظرش بودی، فرا رسید</h1><p class="subtitle" id="finalText">تاج پیروزی این مسابقه برای توست.</p><div class="crown-stage"><div class="crown">👑</div></div><div class="sparkle">✧ ✦ ✧</div><h1 style="font-size:28px" id="winnerName"></h1><p class="subtitle">با تبریک و بهترین آرزوها.</p><button class="back" onclick="restart()">شروع دوباره</button></section>
 </main>
 <script>
-const photoPaths={JISOO:'images/jisoo.png',LISA:'images/lisa.png'};
+const photoPaths={JISOO:'jisoo.png',LISA:'lisa.png'};
 function selectWinner(name,idol){
  document.getElementById('cardHeading').textContent='فتوکارت بسیار اختصاصی مخصوص آقای '+name;
  document.getElementById('idolName').textContent=idol;
