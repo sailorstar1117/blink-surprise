@@ -34,9 +34,7 @@ button.primary:hover{background:#633542;transform:translateY(-2px);box-shadow:0 
 
 /* Responsive design for mobile and desktop */
 
-* {
-    box-sizing: border-box;
-}
+/* Responsive design */
 
 html {
     width: 100%;
@@ -45,80 +43,109 @@ html {
 
 body {
     width: 100%;
-    min-height: 100vh;
-    margin: 0;
     overflow-x: hidden;
 }
 
+main {
+    width: 100%;
+    padding: 46px 24px;
+}
+
 .panel {
-    width: min(100% - 32px, 760px);
-    margin: 32px auto;
-    padding: clamp(20px, 4vw, 40px);
+    width: min(100%, 650px);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 58px);
 }
 
 .message-box {
     width: 100%;
-    overflow-wrap: break-word;
-    line-height: 1.9;
+    overflow-wrap: anywhere;
 }
 
 .message-box p {
     margin: 0 0 16px;
 }
 
+img {
+    max-width: 100%;
+}
+
 button {
     max-width: 100%;
     min-height: 46px;
-    cursor: pointer;
 }
 
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Tablets */
 @media (max-width: 768px) {
+    main {
+        padding: 30px 16px;
+    }
+
     .panel {
-        width: calc(100% - 28px);
-        margin: 20px auto;
-        padding: 24px 20px;
+        padding: 30px 22px;
+    }
+
+    .photo {
+        height: 360px;
+    }
+}
+
+@media (max-width: 480px) {
+    body:before {
+        inset: 8px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .panel {
+        width: 100%;
+        padding: 30px 18px;
     }
 
     h1 {
-        font-size: clamp(23px, 5vw, 32px);
+        font-size: 25px;
     }
-}
 
-/* Mobile phones */
-@media (max-width: 480px) {
-    .panel {
-        width: calc(100% - 24px);
-        margin: 12px auto;
-        padding: 20px 16px;
-        border-radius: 18px;
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .choices {
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .choice {
+        min-height: 95px;
+        font-size: 17px;
+    }
+
+    .photo {
+        height: 340px;
     }
 
     .message-box {
-        font-size: 14px;
-        line-height: 2;
+        font-size: 13px;
+        line-height: 2.2;
+        padding: 22px 12px;
     }
 
-    .message-box p {
-        margin-bottom: 14px;
-    }
-
-    button {
+    button.primary {
         width: 100%;
-        font-size: 14px;
-        padding: 12px 16px;
+        padding: 13px 15px;
     }
 
-    .kicker {
-        font-size: 10px;
-        letter-spacing: 2px;
+    .card-frame {
+        width: min(100%, 330px);
+    }
+
+    .crown-stage {
+        height: 180px;
+    }
+
+    .crown {
+        font-size: 85px;
     }
 }
 </style></head>
